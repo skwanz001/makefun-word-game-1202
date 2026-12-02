@@ -1,0 +1,206 @@
+/* The Vowel Thief — one ink, one paper, one amber accent. Big letters,
+   nothing decorative that fights the words. System fonts only: no network. */
+:root {
+  --ink: #12100c;
+  --paper: #f2ead8;
+  --paper-dim: #b8ab8d;
+  --amber: #f0a832;
+  --amber-deep: #c77f14;
+  --green: #7dc383;
+  --red: #e06c5a;
+  --tile: #1d1a14;
+  --tile-line: #3a3226;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+#app { width: 100%; max-width: 860px; padding: 28px 24px 40px; }
+.screen.hidden { display: none; }
+
+.kicker {
+  color: var(--amber);
+  letter-spacing: 0.28em;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 76px;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  margin-bottom: 14px;
+}
+.tagline { font-size: 19px; line-height: 1.45; color: var(--paper); margin-bottom: 22px; }
+.fine { color: var(--paper-dim); font-size: 13px; margin-top: 16px; }
+
+.howto {
+  border: 1px solid var(--tile-line);
+  border-left: 4px solid var(--amber);
+  background: #171410;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+.howto h2 { font-size: 14px; letter-spacing: 0.22em; color: var(--amber); margin-bottom: 12px; }
+.howto ol { padding-left: 20px; }
+.howto li { font-size: 16px; line-height: 1.55; margin-bottom: 8px; }
+.howto code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  padding: 1px 7px;
+  border-radius: 4px;
+  color: var(--amber);
+  letter-spacing: 0.14em;
+}
+.howto kbd, .controls kbd {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-bottom-width: 3px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.goal { margin-top: 14px; font-size: 16px; }
+.controls { margin-top: 10px; font-size: 14px; color: var(--paper-dim); }
+
+.big-btn {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #171207;
+  background: var(--amber);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.big-btn:hover { background: #ffb63f; }
+.big-btn:active { transform: translateY(1px); }
+
+/* ---- play screen ---- */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.hud-block {
+  border: 1px solid var(--tile-line);
+  background: var(--tile);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.hud-label { display: block; font-size: 11px; letter-spacing: 0.18em; color: var(--paper-dim); }
+.hud-value { font-size: 30px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hud-sub { font-size: 12px; color: var(--paper-dim); margin-left: 4px; }
+#hud-time.low { color: var(--red); }
+
+#timebar { height: 8px; background: var(--tile); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+#timebar-fill { height: 100%; width: 100%; background: var(--amber); transition: width 0.2s linear; }
+#progress { position: relative; height: 18px; background: var(--tile); border-radius: 9px; overflow: hidden; margin-bottom: 26px; }
+#progress-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.3s ease; }
+#progress-label {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--paper);
+}
+
+#clue-label { font-size: 12px; letter-spacing: 0.24em; color: var(--amber); font-weight: 700; }
+#clue { font-family: Georgia, serif; font-size: 26px; line-height: 1.35; margin: 6px 0 20px; min-height: 70px; }
+
+#tiles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; min-height: 64px; }
+.tile {
+  width: 56px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 34px; font-weight: 700;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-bottom: 3px solid var(--tile-line);
+  border-radius: 8px;
+}
+.tile.stolen { color: var(--amber); border-bottom-color: var(--amber-deep); }
+.tile.revealed { color: var(--green); border-bottom-color: var(--green); }
+.tile.space { width: 20px; background: transparent; border: none; }
+
+#guess-form { display: flex; gap: 10px; margin-bottom: 14px; }
+#guess {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 20px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-radius: 8px;
+  outline: none;
+}
+#guess:focus { border-color: var(--amber); }
+#btn-submit, #btn-hint {
+  padding: 14px 18px;
+  font-size: 15px; font-weight: 800;
+  border-radius: 8px; cursor: pointer;
+}
+#btn-submit { background: var(--amber); color: #171207; border: none; }
+#btn-hint { background: transparent; color: var(--paper); border: 1px solid var(--tile-line); }
+
+.feedback { font-size: 17px; min-height: 26px; margin-bottom: 22px; }
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+.feedback.info { color: var(--paper-dim); }
+
+#solved-wrap { border-top: 1px solid var(--tile-line); padding-top: 12px; }
+.solved-label { font-size: 11px; letter-spacing: 0.2em; color: var(--paper-dim); }
+#solved-count { font-weight: 800; color: var(--amber); margin-left: 6px; }
+#solved { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#solved li {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+#solved li b { color: var(--green); font-weight: 700; }
+
+/* ---- end screen ---- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 18px; }
+.stat {
+  border: 1px solid var(--tile-line);
+  background: var(--tile);
+  border-radius: 8px;
+  padding: 14px;
+}
+.stat-label { display: block; font-size: 11px; letter-spacing: 0.18em; color: var(--paper-dim); }
+.stat-value { display: block; font-size: 38px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: 12px; color: var(--paper-dim); }
+.end-words { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.end-words li {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 52px; }
+  #clue { font-size: 21px; }
+  .tile { width: 42px; height: 50px; font-size: 26px; }
+  .hud-value { font-size: 22px; }
+  #guess-form { flex-wrap: wrap; }
+  #guess { flex-basis: 100%; }
+}

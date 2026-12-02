@@ -1,0 +1,3 @@
+nah semuanya kerjain pake skill yg ada, ingat jangan terburu2 pastiin sesuai dengan kriteria setiap bounty dan pastikan kita menang!!! oke?
+
+Bounty: "Build a Word Game People Want to Play" (u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) — a small, complete, original browser word game, judged head-to-head on fun and originality. Entry built with brainstorming (concept), implement (build), ui-taste (visual), code-review (final check), and make_fun_submission_preflight (pre-submit checks).

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vowel Thief — a word game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">A WORD GAME IN 90 SECONDS</p>
+    <h1>THE<br>VOWEL<br>THIEF</h1>
+    <p class="tagline">Somebody stole every vowel in the dictionary.<br>Steal them back — one word at a time.</p>
+
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><strong>Read the clue</strong>, then look at the word with its vowels stolen: <code>C_M P_T_R</code> is a machine that thinks.</li>
+        <li><strong>Type the full word</strong> and press <kbd>Enter</kbd>. Right word, points are yours.</li>
+        <li><strong>Streaks pay.</strong> Three correct words in a row doubles your points; six in a row triples them.</li>
+        <li><strong>The Thief gets bolder.</strong> Every 4 words you solve, he steals one consonant too.</li>
+        <li><strong>Wrong guess?</strong> −5 seconds, streak gone. Stuck? Press <kbd>H</kbd> for a hint (−15 pts, reveals one vowel).</li>
+      </ol>
+      <p class="goal"><strong>THE GOAL:</strong> score <strong>600 points</strong> before the 90 seconds run out — and the Thief is caught.</p>
+      <p class="controls"><strong>CONTROLS:</strong> type letters · <kbd>Enter</kbd> submit · <kbd>Backspace</kbd> fix · <kbd>H</kbd> hint · mouse works on every button</p>
+    </div>
+
+    <button id="btn-start" class="big-btn" type="button">CATCH THE THIEF ▸</button>
+    <p class="fine">No install. No account. No network. Just you and the missing vowels.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-block">
+        <span class="hud-label">TIME</span>
+        <span id="hud-time" class="hud-value">90</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">SCORE</span>
+        <span id="hud-score" class="hud-value">0</span>
+        <span id="hud-target" class="hud-sub">/ 600 to win</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">STREAK</span>
+        <span id="hud-streak" class="hud-value">0</span>
+        <span id="hud-combo" class="hud-sub">combo ×1</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">THIEF LEVEL</span>
+        <span id="hud-level" class="hud-value">1</span>
+        <span id="hud-level-note" class="hud-sub">vowels only</span>
+      </div>
+    </header>
+
+    <div id="timebar"><div id="timebar-fill"></div></div>
+    <div id="progress"><div id="progress-fill"></div><span id="progress-label">0 / 600</span></div>
+
+    <p id="clue-label">CLUE</p>
+    <p id="clue">…</p>
+
+    <div id="tiles" aria-label="word skeleton"></div>
+
+    <form id="guess-form" autocomplete="off">
+      <input id="guess" type="text" maxlength="12" placeholder="type the word…" aria-label="your guess">
+      <button id="btn-submit" type="submit">GUESS ⏎</button>
+      <button id="btn-hint" type="button" title="Reveal one vowel (−15 pts)">HINT (H) −15</button>
+    </form>
+
+    <p id="feedback" class="feedback" aria-live="polite">Type the missing word. Every vowel is a hostage.</p>
+
+    <div id="solved-wrap">
+      <span class="solved-label">CAUGHT WORDS</span>
+      <span id="solved-count">0</span>
+      <ul id="solved"></ul>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker" id="end-kicker">THE 90 SECONDS ARE UP</p>
+    <h1 id="end-title">THE THIEF<br>ESCAPED</h1>
+    <p id="end-line" class="tagline">…</p>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">FINAL SCORE</span><span id="end-score" class="stat-value">0</span><span class="stat-sub">target was 600</span></div>
+      <div class="stat"><span class="stat-label">WORDS CAUGHT</span><span id="end-words" class="stat-value">0</span><span class="stat-sub" id="end-accuracy">accuracy —</span></div>
+      <div class="stat"><span class="stat-label">BEST STREAK</span><span id="end-streak" class="stat-value">0</span><span class="stat-sub">combo peaked at <span id="end-combo">×1</span></span></div>
+    </div>
+
+    <ul id="end-words-list" class="end-words"></ul>
+    <button id="btn-again" class="big-btn" type="button">PLAY AGAIN ↻</button>
+    <p class="fine">Tip: long words pay more, streaks pay most. Guard your seconds — a wrong guess costs 5 of them.</p>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
