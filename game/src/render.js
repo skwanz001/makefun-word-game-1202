@@ -5,7 +5,7 @@
 // clue is always one big serif line, and feedback is always one short
 // sentence in green or red — never a paragraph, never a hidden state.
 
-import { comboMultiplier, levelNote, WIN_SCORE, GAME_SECONDS } from './thief.js';
+import { comboMultiplier, levelNote, accuracy, WIN_SCORE, GAME_SECONDS } from './thief.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -68,7 +68,7 @@ export function renderEnd(state) {
     : `You scored ${state.score} of the ${WIN_SCORE} points needed. The Thief slips away with the vowels — this time.`;
   $('end-score').textContent = state.score;
   $('end-words').textContent = state.solved.length;
-  $('end-accuracy').textContent = `accuracy ${state.correct}/${state.guesses} (${accuracyOf(state)}%)`;
+  $('end-accuracy').textContent = `accuracy ${state.correct}/${state.guesses} (${accuracy(state)}%)`;
   $('end-streak').textContent = state.bestStreak;
   $('end-combo').textContent = `×${state.maxCombo}`;
   const list = $('end-words-list');
@@ -78,8 +78,4 @@ export function renderEnd(state) {
     li.textContent = s.word;
     list.appendChild(li);
   }
-}
-
-function accuracyOf(state) {
-  return state.guesses === 0 ? 0 : Math.round((state.correct / state.guesses) * 100);
 }

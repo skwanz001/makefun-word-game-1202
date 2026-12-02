@@ -9,7 +9,7 @@
 
 import { pickWords } from './words.js';
 import {
-  newGame, startSkeleton, submitGuess, levelForSolved, GAME_SECONDS,
+  newGame, startSkeleton, GAME_SECONDS,
 } from './thief.js';
 import { renderHud, renderWord, renderEnd, setFeedback, showScreen } from './render.js';
 import { bindInput } from './input.js';
@@ -110,11 +110,9 @@ if (shot === 'play') {
   window.__shotReady = true;
 }
 
-// The end screen's Play Again button lives on the start screen's flow:
-// it returns to the title so the player re-reads the goal before a new run.
+// The end screen's Play Again button returns to the title so the player
+// re-reads the goal before a new run.
 document.getElementById('btn-again').addEventListener('click', () => {
   if (shot) return; // frozen shot mode: no interaction
   showScreen('start');
 });
-
-export { levelForSolved, GAME_SECONDS, submitGuess };
